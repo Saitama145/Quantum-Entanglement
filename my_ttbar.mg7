@@ -1,0 +1,16 @@
+# MadGraph7 command script reconstructed from ~/MadGraph7/my_ttbar/Cards/proc_card_mg5.dat
+# Run from your MadGraph7 directory:
+#   ./bin/madgraph ~/Quantum_Entanglement/my_ttbar.mg7
+
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+define l+ = e+ mu+
+define l- = e- mu-
+define vl = ve vm vt
+define vl~ = ve~ vm~ vt~
+generate p p > t t~
+output mg7 my_ttbar
+
+launch my_ttbar
+done

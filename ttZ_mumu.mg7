@@ -1,0 +1,18 @@
+# MadGraph7 command script reconstructed from ~/MadGraph7/ttZ_mumu/Cards/proc_card_mg5.dat
+# Note: proc_card_mg5.dat recorded "generate p p > t t~ z" (in ~/.mg7/mg7history,
+# line 26 had a typo "launch ttZ_LO/generate p p > t t~ z, z > mu+ mu-").
+# To enforce Z -> mu+ mu-, replace the generate line with:
+#   generate p p > t t~ z, z > mu+ mu-
+#
+# Run from your MadGraph7 directory:
+#   ./bin/madgraph ~/Quantum_Entanglement/ttZ_mumu.mg7
+
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+define l+ = e+ mu+
+define l- = e- mu-
+define vl = ve vm vt
+define vl~ = ve~ vm~ vt~
+generate p p > t t~ z
+output mg7 ttZ_mumu

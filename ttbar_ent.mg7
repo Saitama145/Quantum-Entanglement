@@ -1,0 +1,28 @@
+# MadGraph7 command script reconstructed from:
+#   - ~/.mg7/mg7history
+#   - ~/MadGraph7/ttbar_ent/Cards/proc_card_mg5.dat
+#   - ~/MadGraph7/ttbar_ent/Cards/run_card.toml (diff vs run_card_default.toml)
+#
+# Run from ~/MadGraph7:
+#   ./bin/madgraph ~/Quantum_Entanglement/ttbar_ent.mg7
+#
+# Note: If ~/MadGraph7/ttbar_ent already exists, either change "ttbar_ent" below
+# to a new directory name, add "-f" to "output mg7 ttbar_ent -f" to overwrite,
+# or skip the generation block and run only the launch block.
+
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+define l+ = e+ mu+
+define l- = e- mu-
+define vl = ve vm vt
+define vl~ = ve~ vm~ vt~
+set gauge FD
+generate p p > t t~, (t > w+ b, w+ > l+ vl), (t~ > w- b~, w- > l- vl~)
+output mg7 ttbar_ent
+
+launch ttbar_ent
+shower=Pythia8
+set output_format lhe
+set events 100000
+done
